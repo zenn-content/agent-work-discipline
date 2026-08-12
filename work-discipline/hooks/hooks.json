@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import sys,json,os;d=json.load(sys.stdin);ti=d.get('tool_input') or {};tr=d.get('tool_response') or {};p=ti.get('file_path') or tr.get('filePath') or '';h=os.path.expanduser(os.environ.get('WORK_DISCIPLINE_OUTSIDE_DIR') or '~/Desktop');h=h if h.endswith('/') else h+'/';ok=p.startswith(h) and p.endswith(('.sh','.py')) and not any(x in p for x in ('/node_modules/','/.venv/','/site-packages/','/.git/'));m='置き場がリポジトリの外です: '+p+'（見ている場所: '+h+'／WORK_DISCIPLINE_OUTSIDE_DIR で変えられます）';print(json.dumps({'systemMessage':m,'hookSpecificOutput':{'hookEventName':'PostToolUse','additionalContext':m+' — git で追えません。リポジトリの tools/ へ入れるか、使い捨てである理由を報告に書いてください。'}},ensure_ascii=False) if ok else '',end='')\" 2>/dev/null || true",
+            "timeout": 10,
+            "statusMessage": "置き場を見ています"
+          }
+        ]
+      }
+    ]
+  }
+}

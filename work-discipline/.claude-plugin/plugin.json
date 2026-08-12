@@ -1,0 +1,10 @@
+{
+  "name": "work-discipline",
+  "description": "作業の規律を3つ束ねたもの。①置き場がリポジトリの外なら警告するフック ②決まった形で報告を書くスキル ③変異確認を別の担当が実測するサブエージェント。個人データ・銘柄・金額・鍵は1つも含まない。",
+  "version": "0.1.0",
+  "author": {
+    "name": "jissokulog",
+    "url": "https://zenn.dev/jissokulog"
+  },
+  "license": "MIT"
+}
