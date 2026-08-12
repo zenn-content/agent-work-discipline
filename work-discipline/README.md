@@ -20,9 +20,8 @@ git clone https://github.com/zenn-content/agent-work-discipline.git
 claude --plugin-dir ./agent-work-discipline/work-discipline
 ```
 
-**このリポジトリはまだ作られていない**（2026-08-12 時点）。
 `github.com/jissokulog` は**存在しない**【実測: API が 404】ので、
-置き場は既存の `zenn-content` を使う。**作られるまで、上の `clone` は通らない。**
+置き場は既存の `zenn-content` を使う。
 
 読み込むと、スキルは **`/work-discipline:report`** の名前で出る（プラグインのスキルは名前空間が付く）。
 編集を反映するのは `/reload-plugins`。
